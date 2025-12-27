@@ -1,0 +1,107 @@
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background-color: #f8f8f8;
+    margin: 0;
+    padding: 0;
+}
+
+/* Navbar */
+.glass-nav {
+    background: linear-gradient(90deg, #1c02afff);
+    backdrop-filter: blur(10px);
+    padding: 2px 30px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.25);
+}
+
+/* LOGO */
+.logo {
+    font-size: 22px;
+    font-weight: 700;
+    color: #fff;
+    letter-spacing: 0.8px;
+}
+
+/* NAV LINKS */
+.nav-links {
+    list-style: none;
+    display: flex;
+    gap: 28px;
+}
+
+.nav-item {
+    position: relative;
+    color: #e0e7ff;
+    text-decoration: none;
+    font-size: 15px;
+    font-weight: 500;
+    padding: 8px 14px;
+    border-radius: 30px;
+    transition: all 0.35s ease;
+}
+
+/* BUBBLE HOVER EFFECT */
+.nav-item::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: rgba(255,255,255,0.18);
+    border-radius: 30px;
+    opacity: 0;
+    transform: scale(0.6);
+    transition: 0.35s;
+    z-index: -1;
+}
+
+.nav-item:hover::before {
+    opacity: 1;
+    transform: scale(1);
+}
+
+.nav-item:hover {
+    color: #fff;
+    transform: translateY(-2px);
+}
+
+
+/* LOGOUT STYLE */
+.logout {
+    background: linear-gradient(135deg, #ef4444, #dc2626);
+    color: white !important;
+    box-shadow: 0 6px 18px rgba(239,68,68,0.5);
+}
+
+.logout:hover {
+    transform: scale(1.08);
+}
+
+/* Container */
+.container {
+    margin: 40px auto;
+    width: 70%;
+}
+
+/* Table */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background: #fff;
+}
+
+th, td {
+    border: 1px solid #ddd;
+    padding: 10px 12px;
+    text-align: left;
+}
+
+th {
+    background: #f2f2f2;
+    font-weight: bold;
+}
+
+tr:hover {
+    background: #f9f9f9;
+}

@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Admin Dashboard</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/admin_dashboard.css') }}">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+</head>
+<body>
+
+<nav class="navbar glass-nav">
+    <ul class="nav-links">
+        <li><a class="nav-item active" href="{{ url_for('admin_dashboard') }}">Dashboard</a></li>
+        <li><a class="nav-item" href="{{ url_for('admin_equipment') }}">Equipment</a></li>
+        <li><a class="nav-item" href="{{ url_for('admin_teams') }}">Teams</a></li>
+        <li><a class="nav-item" href="{{ url_for('admin_requests') }}">Requests</a></li>
+        <li><a class="nav-item" href="{{ url_for('admin_users') }}">Users</a></li>
+        <li><a class="nav-item logout" href="{{ url_for('logout') }}">Logout</a></li>
+    </ul>
+</nav>
+
+<div class="container">
+
+    <h1>Admin Dashboard</h1>
+
+    <!-- USERS -->
+    <div class="card">
+        <h2>Users</h2>
+        <p><a class="btn" href="{{ url_for('admin_users') }}">Manage users</a></p>
+        <ul>
+            {% for u in users %}
+                <li>{{ u.username }} <span class="role {{ u.role }}">{{ u.role }}</span></li>
+            {% endfor %}
+        </ul>
+    </div>
+
+    <!-- EQUIPMENT -->
+    <div class="card">
+        <h2>Equipment</h2>
+        <ul>
+            {% for e in equipment %}
+            <li>
+                {{ e.name }} - {{ e.location }}
+                <form method="post" action="{{ url_for('admin_scrap_equipment', equipment_id=e.id) }}" style="display:inline">
+                  <button class="btn danger" type="submit">Scrap</button>
+                </form>
+            </li>
+            {% else %}
+            <li>No equipment</li>
+            {% endfor %}
+        </ul>
+    </div>
+
+    <!-- REQUESTS -->
+    <div class="card">
+        <h2>Requests</h2>
+        <ul>
+            {% for r in requests %}
+            <li>#{{ r.id }} - {{ r.summary }} <span class="status {{ r.status }}">{{ r.status }}</span></li>
+            {% else %}
+            <li>No requests</li>
+            {% endfor %}
+        </ul>
+    </div>
+
+</div>
+
+</body>
+</html>

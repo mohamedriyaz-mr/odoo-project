@@ -1,0 +1,56 @@
+﻿<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8">
+    <title>Admin Dashboard</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+  </head>
+  <body>
+    <nav><a href="/admin/dashboard">Dashboard</a> | <a href="/admin/equipment">Equipment</a> | <a href="/admin/teams">Teams</a> | <a href="/admin/requests">Requests</a> | <a href="/logout">Logout</a></nav>
+    <h1>Admin Dashboard</h1>
+    <section>
+      <h2>Users</h2>
+      <ul>
+        
+          <li>admin (admin)</li>
+        
+          <li>arun (technician)</li>
+        
+          <li>employee1 (employee)</li>
+        
+          <li>testuser@example.com (employee)</li>
+        
+          <li>admin@gmail.com (employee)</li>
+        
+      </ul>
+    </section>
+    <section>
+      <h2>Equipment (2)</h2>
+      <ul>
+        
+          <li>Conveyor A - Plant 1 
+            <form method="post" action="/admin/equipment/1/scrap" style="display:inline">
+              <button type="submit">Scrap</button>
+            </form>
+          </li>
+        
+          <li>Hydraulic Press - Plant 2 
+            <form method="post" action="/admin/equipment/2/scrap" style="display:inline">
+              <button type="submit">Scrap</button>
+            </form>
+          </li>
+        
+      </ul>
+    </section>
+    <section>
+      <h2>Requests (2)</h2>
+      <ul>
+        
+          <li>#1 - Belt replacement - scheduled</li>
+        
+          <li>#2 - Test activity - open</li>
+        
+      </ul>
+    </section>
+  </body>
+</html>

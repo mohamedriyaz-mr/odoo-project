@@ -1,0 +1,35 @@
+[
+  {
+    "id": 1,
+    "username": "admin",
+    "password": "admin123",
+    "role": "admin"
+  },
+  {
+    "id": 2,
+    "username": "arun",
+    "password": "1234",
+    "role": "technician",
+    "team": "Mechanics"
+  },
+  {
+    "id": 3,
+    "username": "employee1",
+    "password": "1234",
+    "role": "employee"
+  },
+  {
+    "username": "testuser@example.com",
+    "password": "pass1234",
+    "name": "Test User",
+    "role": "employee",
+    "id": 4
+  },
+  {
+    "username": "admin@gmail.com",
+    "password": "12345",
+    "name": "admin",
+    "role": "employee",
+    "id": 5
+  }
+]

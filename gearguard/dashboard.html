@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Admin Dashboard</title>
+    <link rel="stylesheet" href="../statics/dashboard.css">
+</head>
+<body>
+
+
+<nav class="navbar glass-nav">
+    <ul class="nav-links">
+        <li><a class="nav-item active" href="#">Dashboard</a></li>
+        <li><a class="nav-item" href="#">Equipment</a></li>
+        <li><a class="nav-item" href="#">Teams</a></li>
+        <li><a class="nav-item" href="#">Requests</a></li>
+        <li><a class="nav-item logout" href="#">Logout</a></li>
+    </ul>
+    
+</nav>
+
+
+<div class="container">
+
+    <h1>Admin Dashboard</h1>
+
+    <!-- USERS -->
+    <div class="card">
+        <h2>Users</h2>
+        <ul>
+            <li>admin <span class="role">admin</span></li>
+            <li>jeevan <span class="role technician">technician</span></li>
+            <li>employee <span class="role employee">employee</span></li>
+        </ul>
+    </div>
+
+    <!-- EQUIPMENT -->
+    <div class="card">
+        <h2>Equipment</h2>
+        <ul>
+            <li>
+                Conveyor A - Plant 1
+                <button class="btn danger">Scrap</button>
+            </li>
+            <li>
+                Hydraulic Press - Plant 2
+                <button class="btn danger">Scrap</button>
+            </li>
+        </ul>
+    </div>
+
+    <!-- REQUESTS -->
+    <div class="card">
+        <h2>Requests</h2>
+        <ul>
+            <li>#1 - Belt replacement <span class="status open">Open</span></li>
+        </ul>
+    </div>
+
+</div>
+
+</body>
+</html>

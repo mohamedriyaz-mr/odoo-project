@@ -1,0 +1,116 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8">
+    <title>Maintenance Calendar</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <style>
+      /* layout */
+      .calendar-layout{display:flex;gap:12px;margin:12px}
+      #calendar{flex:1;min-height:480px}
+      .sidebar{width:260px}
+      /* small adjustments */
+      h1{margin:18px}
+    </style>
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="top-left">GearGuard</div>
+      <nav class="tabs">
+        <a class="tab" href="/user/requests">Maintenance</a>
+        <a class="tab" href="/user/dashboard">Dashboard</a>
+        <a class="tab active" href="/user/calendar">Maintenance Calendar</a>
+        <a class="tab" href="/user/requests">Reports</a>
+        <a class="tab" href="#">Settings</a>
+        <a class="tab" href="#">Teams</a>
+      </nav>
+      <div class="top-right"><a href="/logout">Logout</a></div>
+    </header>
+
+    <h1>Maintenance Calendar</h1>
+
+    <div class="calendar-layout">
+      <div id="calendar">
+        <!-- Server-rendered fallback grid: visible immediately and if JS/CDN fails -->
+        <div class="fallback-calendar">
+          <div class="fb-toolbar"><button id="fb-prev">&lt;</button> <button id="fb-next">&gt;</button> <span>Week</span></div>
+          <div class="fb-grid">
+            <div class="fb-row fb-header">
+              <div class="fb-timecol"></div>
+              <div class="fb-daycol">Sun</div>
+              <div class="fb-daycol">Mon</div>
+              <div class="fb-daycol">Tue</div>
+              <div class="fb-daycol">Wed</div>
+              <div class="fb-daycol">Thu</div>
+              <div class="fb-daycol">Fri</div>
+              <div class="fb-daycol">Sat</div>
+            </div>
+            {% for h in range(6,23) %}
+            <div class="fb-row">
+              <div class="fb-timecol">{{ '%02d:00'|format(h) }}</div>
+              {% for d in range(7) %}
+              <div class="fb-daycell" data-day="{{ d }}" data-hour="{{ h }}"></div>
+              {% endfor %}
+            </div>
+            {% endfor %}
+          </div>
+        </div>
+      </div>
+
+      <aside class="sidebar">
+        <div id="miniCalendar">
+          <!-- mini calendar placeholder; replaced if FullCalendar loads -->
+          <div style="padding:8px;color:#666">Mini calendar (month) will appear here</div>
+        </div>
+      </aside>
+    </div>
+
+    <script>
+      (function(){
+        function loadScript(url, onload, onerror){ var s = document.createElement('script'); s.src = url; s.onload = onload; s.onerror = onerror; document.head.appendChild(s); }
+        function loadCss(url){ var l = document.createElement('link'); l.rel='stylesheet'; l.href=url; document.head.appendChild(l); }
+        function isoToDate(s){ return s ? new Date(s) : null }
+        function fetchEvents(success, failure){ fetch('/api/events').then(function(r){return r.json()}).then(function(d){ success(d.events); }).catch(failure); }
+
+        // render fallback interactive cells
+        function loadFallbackEvents(){
+          var cal = document.querySelector('.fallback-calendar');
+          // clear existing event nodes
+          var existing = cal.querySelectorAll('.fb-event'); existing.forEach(function(n){n.remove()});
+          fetch('/api/events').then(function(r){return r.json()}).then(function(data){ data.events.forEach(function(ev){ var s = isoToDate(ev.start); if(!s) return; var day = s.getDay(); var hour = s.getHours(); var selector = '.fb-daycell[data-day="'+day+''][data-hour="'+hour+'"]'; var cell = cal.querySelector(selector); if(cell){ var node = document.createElement('div'); node.className='fb-event'; node.textContent = ev.title || ('Req '+(ev.request_id||ev.id)); cell.appendChild(node); } }); }).catch(function(){ /* ignore */ });
+        }
+
+        document.querySelectorAll('.fb-daycell').forEach(function(cell){ cell.addEventListener('click', function(){ var day=this.dataset.day|0; var hour=this.dataset.hour|0; var weekStart=new Date(); weekStart.setDate(weekStart.getDate()-weekStart.getDay()); weekStart.setHours(0,0,0,0); var slot=new Date(weekStart); slot.setDate(weekStart.getDate()+day); slot.setHours(hour,0,0,0); var reqId = prompt('Enter request ID to schedule at ' + slot.toISOString()); if(!reqId) return; var payload = {request_id: parseInt(reqId), start: slot.toISOString(), end: new Date(slot.getTime()+60*60*1000).toISOString()}; fetch('/api/event', {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify(payload)}).then(function(r){return r.json()}).then(function(res){ if(res.ok){ loadFallbackEvents(); alert('Scheduled'); } else { alert('Error: '+(res.error||JSON.stringify(res))); } }); }) });
+
+        // initial load of fallback events
+        loadFallbackEvents();
+
+        // try to load FullCalendar and replace fallback when ready
+        function initFullCalendar(){
+          if(!window.FullCalendar) return;
+          try{
+            var calEl = document.getElementById('calendar'); calEl.innerHTML = '';
+            var miniEl = document.getElementById('miniCalendar'); miniEl.innerHTML = '';
+
+            var mainCal = new FullCalendar.Calendar(calEl, {
+              initialView: 'timeGridWeek',
+              headerToolbar: { left: 'prev,next today', center: 'title', right: 'timeGridWeek,timeGridDay,dayGridMonth' },
+              selectable: true, editable: true, navLinks: true, nowIndicator: true,
+              select: function(info){ var reqId = prompt('Enter request ID to schedule at this slot:'); if(!reqId) return; var payload = {request_id: parseInt(reqId), start: info.startStr, end: info.endStr}; fetch('/api/event',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)}).then(function(r){return r.json()}).then(function(res){ if(res.ok){ mainCal.refetchEvents(); miniCal.refetchEvents(); alert('Scheduled'); } else { alert('Error: '+(res.error||JSON.stringify(res))); } }); },
+              eventDrop: function(info){ var id=info.event.id; var payload={start:info.event.start.toISOString(), end: info.event.end?info.event.end.toISOString():null}; fetch('/api/event/'+id,{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)}).then(function(r){return r.json()}).then(function(res){ if(!res.ok){ alert('Update failed'); info.revert(); } else { miniCal.refetchEvents(); } }); },
+              eventResize: function(info){ var id=info.event.id; var payload={start:info.event.start.toISOString(), end: info.event.end?info.event.end.toISOString():null}; fetch('/api/event/'+id,{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)}).then(function(r){return r.json()}).then(function(res){ if(!res.ok){ alert('Update failed'); info.revert(); } else { miniCal.refetchEvents(); } }); },
+              events: function(fetchInfo, successCallback, failureCallback){ fetchEvents(successCallback, failureCallback); }
+            });
+
+            var miniCal = new FullCalendar.Calendar(miniEl, { initialView: 'dayGridMonth', headerToolbar:false, height:320, events:function(fi,sc,fc){ fetchEvents(sc,fc); } });
+
+            mainCal.render(); miniCal.render();
+          }catch(e){ console.error('FullCalendar init error', e); }
+        }
+
+        loadCss('https://cdn.jsdelivr.net/npm/fullcalendar@6.1.8/main.min.css');
+        loadScript('https://cdn.jsdelivr.net/npm/fullcalendar@6.1.8/main.min.js', initFullCalendar, function(){ console.warn('FullCalendar CDN load failed — fallback visible'); });
+      })();
+    </script>
+  </body>
+</html>

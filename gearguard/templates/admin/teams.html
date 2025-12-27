@@ -1,0 +1,21 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8">
+    <title>Admin - Teams</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  </head>
+  <body>
+    <nav><a href="/admin/dashboard">Dashboard</a> | <a href="/admin/equipment">Equipment</a> | <a href="/admin/teams">Teams</a> | <a href="/admin/requests">Requests</a> | <a href="/logout">Logout</a></nav>
+    <h1>Teams</h1>
+    <form method="post">
+      <label>Name</label><input name="name" required>
+      <button type="submit">Create</button>
+    </form>
+    <ul>
+      {% for t in teams %}
+        <li>{{ t.id }} - {{ t.name }}</li>
+      {% endfor %}
+    </ul>
+  </body>
+</html>

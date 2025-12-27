@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Users Management</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<link rel="stylesheet" href="../statics/User.css">
+</head>
+
+<body>
+
+<!-- TOP NAVIGATION -->
+ <nav class="navbar glass-nav">
+    <ul class="nav-links">
+        <li><a class="nav-item active" href="#">Dashboard</a></li>
+        <li><a class="nav-item" href="#">Equipment</a></li>
+        <li><a class="nav-item" href="#">Teams</a></li>
+        <li><a class="nav-item" href="#">Requests</a></li>
+        <li><a class="nav-item logout" href="#">Logout</a></li>
+    </ul>
+    
+</nav>
+
+
+<div class="container">
+
+    <div class="card">
+
+        <!-- CREATE USER -->
+        <div class="create-user">
+            <h3>Create New User</h3>
+            <div class="form-grid">
+                <input type="text" placeholder="Name">
+                <input type="email" placeholder="Email">
+                <input type="password" placeholder="Password">
+                <select>
+                    <option>Role</option>
+                    <option>Admin</option>
+                    <option>Technician</option>
+                    <option>Employee</option>
+                </select>
+                <select>
+                    <option>Team (optional)</option>
+                    <option>Maintenance</option>
+                    <option>IT</option>
+                </select>
+            </div>
+            <button>Create User</button>
+        </div>
+
+        <!-- EXISTING USERS -->
+        <div class="users-list">
+            <h3>Existing Users</h3>
+            <div class="user-card">
+                <span>admin</span>
+                <span class="role admin">Admin</span>
+            </div>
+            <div class="user-card">
+                <span>arun</span>
+                <span class="role technician">Technician</span>
+            </div>
+            <div class="user-card">
+                <span>employee1</span>
+                <span class="role employee">Employee</span>
+            </div>
+            <div class="user-card">
+                <span>testuser@example.com</span>
+                <span class="role employee">Employee</span>
+            </div>
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+</html>

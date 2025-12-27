@@ -1,0 +1,26 @@
+[
+  {
+    "id": 1,
+    "name": "Conveyor A",
+    "location": "Plant 1",
+    "is_scrapped": false
+  },
+  {
+    "id": 2,
+    "name": "Hydraulic Press",
+    "location": "Plant 2",
+    "is_scrapped": false
+  },
+  {
+    "name": "Acer Laptop",
+    "location": "Office",
+    "is_scrapped": false,
+    "id": 3
+  },
+  {
+    "name": "Samsung Monitor 15",
+    "location": "Office",
+    "is_scrapped": false,
+    "id": 4
+  }
+]

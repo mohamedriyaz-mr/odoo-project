@@ -1,0 +1,123 @@
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+body{
+    background:#eef1ff;
+    padding:30px;
+}
+
+/* CARD */
+.form-card{
+    background:#fff;
+    border-radius:14px;
+    max-width:1000px;
+    margin:auto;
+    box-shadow:0 20px 40px rgba(0,0,0,0.12);
+    overflow:hidden;
+}
+
+/* TOP BAR */
+.top-bar{
+    background:#7c96e8;
+    color:#fff;
+    padding:16px 25px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+.top-bar h2{
+    font-size:18px;
+}
+
+.top-bar button, .top-bar .btn{
+    background:#fff;
+    color:#7c96e8;
+    border:none;
+    padding:7px 18px;
+    border-radius:20px;
+    cursor:pointer;
+    font-weight:600;
+}
+
+/* BODY */
+.form-body{
+    padding:30px;
+}
+
+.form-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:30px;
+}
+
+/* INPUT GROUP */
+.form-group{
+    margin-bottom:20px;
+}
+
+.form-group label{
+    font-size:13px;
+    margin-bottom:6px;
+    display:block;
+}
+
+.input-box{
+    display:flex;
+    align-items:center;
+    border-bottom:2px solid #ccc;
+    transition:0.3s;
+}
+
+.input-box i{
+    color:#7c96e8;
+    margin-right:8px;
+    font-size:14px;
+}
+
+.input-box input{
+    border:none;
+    outline:none;
+    padding:8px 0;
+    width:100%;
+    font-size:14px;
+}
+
+.input-box:focus-within{
+    border-color:#7c96e8;
+    transform:scale(1.02);
+}
+
+/* DESCRIPTION */
+.description{
+    margin-top:25px;
+}
+
+.description label{
+    font-size:13px;
+}
+
+.description textarea{
+    width:100%;
+    border:none;
+    border-bottom:2px solid #ccc;
+    padding:8px 0;
+    outline:none;
+    resize:none;
+    transition:0.3s;
+}
+
+.description textarea:focus{
+    border-color:#7c96e8;
+}
+
+/* RESPONSIVE */
+@media(max-width:768px){
+    .form-grid{
+        grid-template-columns:1fr;
+    }
+}

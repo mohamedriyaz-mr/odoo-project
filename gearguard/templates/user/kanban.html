@@ -1,0 +1,35 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8">
+    <title>Kanban</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  </head>
+  <body>
+    <nav><a href="/user/dashboard">Dashboard</a> | <a href="/user/requests">Requests</a> | <a href="/user/kanban">Kanban</a> | <a href="/logout">Logout</a></nav>
+    <h1>Kanban</h1>
+    <div class="kanban">
+      {% for status, items in columns.items() %}
+        <div class="column">
+          <h3>{{ status }}</h3>
+          {% for r in items %}
+            <div class="card">
+              <strong>#{{ r.id }}</strong>
+              <p>{{ r.summary }}</p>
+              <form method="post">
+                <input type="hidden" name="req_id" value="{{ r.id }}">
+                <select name="status">
+                  <option value="open">open</option>
+                  <option value="in_progress">in_progress</option>
+                  <option value="done">done</option>
+                  <option value="scrap">scrap</option>
+                </select>
+                <button type="submit">Move</button>
+              </form>
+            </div>
+          {% endfor %}
+        </div>
+      {% endfor %}
+    </div>
+  </body>
+</html>

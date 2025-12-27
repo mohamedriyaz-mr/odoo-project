@@ -1,0 +1,50 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: #f8f4f8;
+}
+
+/* NAVBAR */
+.glass-nav {
+    background: linear-gradient(90deg, #1c02afff, #1a0bb8ff);
+    backdrop-filter: blur(6px);
+    padding: 16px 24px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.12);
+}
+
+.nav-links { list-style:none; display:flex; gap:18px; }
+.nav-item { color:#e6f0ff; text-decoration:none; padding:8px 12px; border-radius:20px }
+.nav-item.active{ background: rgba(255,255,255,0.08); color:#fff }
+.logout{ background: linear-gradient(135deg,#ef4444,#dc2626); color:#fff !important }
+
+.container{ padding:28px }
+h1{ margin-bottom:18px }
+
+.card{ background:white; padding:18px; border-radius:10px; margin-bottom:16px; box-shadow:0 4px 12px rgba(0,0,0,0.06) }
+.card h2{ margin-bottom:10px }
+.card ul{ list-style:none }
+.card li{ padding:8px 0; display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid #f0f2f4 }
+
+.role{ padding:4px 8px; border-radius:6px; color:white; font-size:12px }
+.role.admin{ background:#2563eb }
+.role.technician{ background:#16a34a }
+.role.employee{ background:#f59e0b }
+
+.btn{ padding:8px 12px; border-radius:8px; background:#1c02afff; color:#fff; text-decoration:none }
+.danger{ background:#dc2626 }
+.status{ padding:4px 8px; border-radius:6px; font-size:12px }
+.status.open{ background:#22c55e; color:#fff }
+
+/* simple responsive */
+@media(max-width:720px){
+  .nav-links{ flex-wrap:wrap }
+  .container{ padding:16px }
+}

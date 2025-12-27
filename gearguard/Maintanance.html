@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Maintenance Request</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="stylesheet" href="/statics/Maintanance.css">
+
+
+</head>
+
+<body>
+
+<div class="topbar">
+  <h2>Maintenance request</h2>
+  <button class="new-btn">+ New Request</button>
+</div>
+
+<div class="container">
+<div class="card">
+<div class="status">
+    <span>New Request</span>
+    <span>In Progress</span>
+    <span>Repaired</span>
+    <span>Setup</span>
+</div>
+
+
+<div class="form-grid">
+
+    <div class="field">
+<label>Subject</label>
+<input type="text" placeholder="Test activity">
+    </div>
+
+    <div class="field">
+    <label>Technician</label>
+    <input type="text" placeholder="Alex Foster">
+    </div>
+
+   
+
+    <div class="field">
+<label>Created By</label>
+<input type="text" placeholder="Mitchell Admin">
+    </div>
+    
+
+    
+
+    <div class="field">
+<label>Equipment</label>
+    <select>
+        <option>Samsung monitor 15</option>
+        <option>Acer laptop</option>
+</select>
+    </div>
+
+<div class="field">
+<label>Maintenance For</label>
+<input type="text" placeholder="Internal Maintenance">
+    </div>
+
+    <div class="field">
+    <label>Maintenance Type</label>
+    <div class="radio-group">
+        <label><input type="radio" name="type" checked> Corrective</label>
+        <label><input type="radio" name="type"> Preventive</label>
+    </div>
+    </div>
+
+
+    <div class="field">
+<label>Category</label>
+<input type="text" placeholder="Computers">
+    </div>
+
+    <div class="field">
+    <label>Scheduled Date</label>
+    <input type="datetime-local">
+    </div>
+
+    <div class="field">
+<label>Request Date</label>
+<input type="date">
+    </div>
+
+    
+    
+    
+
+    <div class="field">
+    <label>Duration</label>
+    <input type="time" placeholder="00:00 hours">
+    </div>
+
+    <div class="field">
+    <label>Priority</label>
+    <select>
+        <option>Low</option>
+        <option>Medium</option>
+        <option>High</option>
+    </select>
+    </div>
+
+    <div class="field">
+    <label>Company</label>
+    <input type="text" placeholder="My Company (San Francisco)">
+    </div>
+
+</div>
+
+<!-- NOTES -->
+<div class="notes">
+    <label>Notes / Instructions</label>
+<textarea placeholder="Enter worksheet instructions..."></textarea>
+</div>
+
+<!-- ACTIONS -->
+<div class="actions">
+    <button class="cancel">Cancel</button>
+    <button class="save">Save Request</button>
+</div>
+
+</div>
+</div>
+
+</body>
+</html>

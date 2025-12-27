@@ -1,0 +1,55 @@
+body{font-family:Arial,Helvetica,sans-serif;margin:20px}
+.container{max-width:600px;margin:0 auto}
+nav{margin-bottom:12px}
+form{margin:8px 0}
+.flashes{list-style:none;padding:0}
+.flashes li{padding:6px;border-radius:4px;margin-bottom:6px}
+.flashes li.success{background:#e0f5e6}
+.flashes li.danger{background:#fde0e0}
+.kanban{display:flex;gap:12px}
+.column{border:1px solid #ddd;padding:8px;width:220px}
+.card{background:#fff;padding:8px;margin-bottom:8px;border:1px solid #eee}
+
+/* Dashboard specific */
+.topbar{display:flex;align-items:center;gap:12px;padding:10px 14px;border-bottom:1px solid #e6e6e6}
+.top-left{font-weight:700}
+.tabs{display:flex;gap:8px;flex:1}
+.tab{padding:6px 10px;border-radius:4px;color:#666;text-decoration:none}
+.tab.active{background:#f0f7ff;color:#0b6fbf}
+.top-right a{color:#0b6fbf}
+
+.dashboard{padding:16px}
+.summary-cards{display:flex;gap:12px;margin-bottom:14px}
+.summary-cards .card{flex:1;color:#fff;padding:16px;border-radius:8px}
+.card-critical{background:#f5625d}
+.card-load{background:#4aa3e0}
+.card-open{background:#6cc070}
+.card h3{margin:0 0 8px 0}
+.big{font-size:28px;font-weight:700}
+.small{font-size:12px;opacity:0.9}
+
+.search-row{display:flex;gap:8px;margin-bottom:14px}
+.search{flex:1;padding:8px;border:1px solid #ddd;border-radius:6px}
+
+.timeline{border:1px dashed #d6d6d6;padding:12px;border-radius:6px;background:#fafafa}
+.timeline-header{display:flex;justify-content:space-between;margin-bottom:8px}
+.timeline-rail{min-height:160px}
+.timeline-card{background:#fff;border:1px solid #eee;padding:8px;margin-bottom:8px;border-radius:6px}
+.t-title{font-weight:700}
+.t-meta{font-size:12px;color:#666}
+.empty{color:#999;padding:16px}
+
+/* Fallback calendar styles */
+.fallback-calendar{padding:12px;border:1px solid #eee;border-radius:6px;background:#fff}
+.fb-toolbar{margin-bottom:8px}
+.fb-grid{display:block;border-top:1px solid #eee}
+.fb-row{display:flex}
+.fb-header .fb-timecol{width:80px;padding:6px 8px;font-weight:700}
+.fb-timecol{width:80px;padding:6px 8px;border-right:1px solid #f0f0f0}
+.fb-daycol{flex:1;padding:6px 8px;border-right:1px solid #f6f6f6}
+.fb-daycell{flex:1;min-height:36px;border-bottom:1px solid #f6f6f6;border-right:1px solid #f6f6f6;padding:4px}
+.fb-event{background:#4aa3e0;color:#fff;padding:4px;border-radius:4px;font-size:12px;margin-bottom:4px}
+
+.calendar-layout{display:flex;gap:12px}
+.main-calendar{flex:1}
+.sidebar{width:260px}

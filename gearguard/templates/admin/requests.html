@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Requests</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='css/request.css') }}">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar glass-nav">
+    <ul class="nav-links">
+        <li><a class="nav-item" href="{{ url_for('admin_dashboard') }}">Dashboard</a></li>
+        <li><a class="nav-item" href="{{ url_for('equipment_tools') }}">Equipment</a></li>
+        <li><a class="nav-item" href="{{ url_for('admin_teams') }}">Teams</a></li>
+        <li><a class="nav-item active" href="{{ url_for('admin_requests') }}">Requests</a></li>
+        <li><a class="nav-item logout" href="{{ url_for('logout') }}">Logout</a></li>
+    </ul>
+    
+</nav>
+
+<div class="container">
+    <h2>All Requests</h2>
+
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Summary</th>
+                <th>Status</th>
+                <th>Created By</th>
+            </tr>
+        </thead>
+
+        <tbody>
+        {% for r in requests %}
+            <tr>
+                <td>{{ r.id }}</td>
+                <td>{{ r.summary }}</td>
+                <td>{{ r.status }}</td>
+                <td>{{ r.created_by }}</td>
+            </tr>
+        {% else %}
+            <tr><td colspan="4">No requests found</td></tr>
+        {% endfor %}
+        </tbody>
+
+    </table>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,153 @@
+:root{
+  --primary:#1c02afff;
+  --bg:#f4faf8;
+  --card:#ffffff;
+  --border:#dfe7e4;
+  --text:#333;
+}
+
+*{
+  box-sizing:border-box;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--text);
+}
+
+/* ===== TOP BAR ===== */
+.topbar{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:14px 20px;
+  background:#fff;
+  border-bottom:1px solid var(--border);
+}
+
+.topbar h2{
+    color: #333;
+  margin:0;
+  font-size:18px;
+}
+
+.new-btn{
+  background:var(--primary);
+  color:#fff;
+  border:none;
+  padding:10px 18px;
+  border-radius:6px;
+  cursor:pointer;
+}
+
+/* ===== CARD ===== */
+.container{
+  padding:20px;
+}
+
+.card{
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:10px;
+  padding:24px;
+}
+
+/* ===== STATUS ===== */
+.status{
+  display:flex;
+  gap:10px;
+  margin-bottom:22px;
+}
+
+.status span{
+  padding:6px 14px;
+  border-radius:20px;
+  font-size:12px;
+  background:#e9f5f2;
+  color:var(--primary);
+}
+
+/* ===== GRID ===== */
+.form-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr; /* split fields into 2 columns */
+  gap:18px 24px; /* row gap / column gap */
+}
+
+/* ===== FIELD ===== */
+.field label{
+  font-size:13px;
+  display:block;
+  margin-bottom:6px;
+}
+
+.field input,
+.field select{
+  width:100%;
+  height:44px;
+  padding:10px 12px;
+  border:1px solid var(--border);
+  border-radius:6px;
+  font-size:14px;
+  background:#fff;
+}
+
+/* ===== RADIO ===== */
+.radio-group{
+  display:flex;
+  gap:12px;
+  margin-top:6px;
+}
+
+.radio-group input[type="radio"]{
+  width:16px;  /* small radio button */
+  height:16px;
+  accent-color: var(--primary);
+}
+
+/* ===== NOTES ===== */
+.notes{
+  margin-top:24px;
+}
+
+.notes textarea{
+  width:100%;
+  min-height:130px;
+  padding:12px;
+  border:1px solid var(--border);
+  border-radius:6px;
+  font-size:14px;
+}
+
+/* ===== ACTIONS ===== */
+.actions{
+  display:flex;
+  justify-content:flex-end;
+  gap:12px;
+  margin-top:22px;
+}
+
+.actions button{
+  padding:10px 20px;
+  border-radius:6px;
+  border:none;
+  cursor:pointer;
+}
+
+.save{
+  background:var(--primary);
+  color:#fff;
+}
+
+.cancel{
+  background:#ccc;
+}
+
+/* ===== RESPONSIVE ===== */
+@media(max-width:768px){
+  .form-grid{
+    grid-template-columns:1fr; /* single column on mobile */
+  }
+}

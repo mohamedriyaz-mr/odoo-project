@@ -1,0 +1,159 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: #f8f4f8;
+}
+
+/* NAVBAR */
+.glass-nav {
+    background: linear-gradient(90deg, #1c02afff);
+    backdrop-filter: blur(10px);
+    padding: 16px 50px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.25);
+}
+
+/* LOGO */
+.logo {
+    font-size: 22px;
+    font-weight: 700;
+    color: #fff;
+    letter-spacing: 0.8px;
+}
+
+/* NAV LINKS */
+.nav-links {
+    list-style: none;
+    display: flex;
+    gap: 28px;
+}
+
+.nav-item {
+    position: relative;
+    color: #e0e7ff;
+    text-decoration: none;
+    font-size: 15px;
+    font-weight: 500;
+    padding: 8px 14px;
+    border-radius: 30px;
+    transition: all 0.35s ease;
+}
+
+/* BUBBLE HOVER EFFECT */
+.nav-item::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: rgba(255,255,255,0.18);
+    border-radius: 30px;
+    opacity: 0;
+    transform: scale(0.6);
+    transition: 0.35s;
+    z-index: -1;
+}
+
+.nav-item:hover::before {
+    opacity: 1;
+    transform: scale(1);
+}
+
+.nav-item:hover {
+    color: #fff;
+    transform: translateY(-2px);
+}
+
+
+/* LOGOUT STYLE */
+.logout {
+    background: linear-gradient(135deg, #ef4444, #dc2626);
+    color: white !important;
+    box-shadow: 0 6px 18px rgba(239,68,68,0.5);
+}
+
+.logout:hover {
+    transform: scale(1.08);
+}
+
+/* CONTAINER */
+.container {
+    padding: 30px;
+}
+
+h1 {
+    margin-bottom: 20px;
+}
+
+/* CARD */
+.card {
+    background: white;
+    padding: 20px;
+    margin-bottom: 20px;
+    border-radius: 8px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+}
+
+.card h2 {
+    margin-bottom: 10px;
+    color: #111827;
+}
+
+.card ul {
+    list-style: none;
+}
+
+.card li {
+    padding: 10px 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #e5e7eb;
+}
+
+/* ROLES */
+.role {
+    background: #2563eb;
+    color: white;
+    padding: 3px 8px;
+    border-radius: 4px;
+    font-size: 12px;
+}
+
+.technician {
+    background: #16a34a;
+}
+
+.employee {
+    background: #f59e0b;
+}
+
+/* BUTTON */
+.btn {
+    padding: 5px 10px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+.danger {
+    background: #dc2626;
+    color: white;
+}
+
+/* STATUS */
+.status {
+    padding: 4px 8px;
+    border-radius: 4px;
+    font-size: 12px;
+}
+
+.open {
+    background: #22c55e;
+    color: white;
+}

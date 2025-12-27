@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Equipment Categories</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='css/equip.css') }}">
+</head>
+<body>
+<div class="box">
+  <div class="top">
+    <a class="btn" href="{{ url_for('equipment_tools') }}">Back</a>
+    <h3>Equipment Categories</h3>
+  </div>
+  <table>
+    <tr>
+      <th>Name</th>
+      <th>Responsible</th>
+      <th>Company</th>
+    </tr>
+    <tr>
+      <td>Computers</td>
+      <td>OdooBot</td>
+      <td>My Company (San Francisco)</td>
+    </tr>
+    <tr>
+      <td>Software</td>
+      <td>OdooBot</td>
+      <td>My Company (San Francisco)</td>
+    </tr>
+    <tr>
+      <td>Monitors</td>
+      <td>Mitchell Admin</td>
+      <td>My Company (San Francisco)</td>
+    </tr>
+  </table>
+</div>
+</body>
+</html>

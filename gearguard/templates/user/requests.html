@@ -1,0 +1,31 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8">
+    <title>User - Requests</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  </head>
+  <body>
+    <nav><a href="/user/dashboard">Dashboard</a> | <a href="/user/requests">Requests</a> | <a href="/user/kanban">Kanban</a> | <a href="/logout">Logout</a></nav>
+    <h1>Create Request</h1>
+    <form method="post">
+      <label>Equipment</label>
+      <select name="equipment_id">
+        {% for e in equipment %}
+          <option value="{{ e.id }}">{{ e.name }} {% if e.is_scrapped %}(SCRAPPED){% endif %}</option>
+        {% endfor %}
+      </select>
+      <label>Summary</label>
+      <input name="summary" required>
+      <button type="submit">Create</button>
+    </form>
+    <h2>Your Requests</h2>
+    <ul>
+      {% for r in requests %}
+        <li>#{{ r.id }} - {{ r.summary }} - {{ r.status }}</li>
+      {% else %}
+        <li>No requests</li>
+      {% endfor %}
+    </ul>
+  </body>
+</html>

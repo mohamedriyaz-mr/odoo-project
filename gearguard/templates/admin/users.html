@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Users Management</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/user.css') }}">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+</head>
+<body>
+
+<!-- TOP NAVIGATION -->
+ <nav class="navbar glass-nav">
+    <ul class="nav-links">
+        <li><a class="nav-item active" href="{{ url_for('admin_dashboard') }}">Dashboard</a></li>
+        <li><a class="nav-item" href="{{ url_for('equipment_tools') }}">Equipment</a></li>
+        <li><a class="nav-item" href="{{ url_for('admin_teams') }}">Teams</a></li>
+        <li><a class="nav-item" href="{{ url_for('admin_requests') }}">Requests</a></li>
+        <li><a class="nav-item logout" href="{{ url_for('logout') }}">Logout</a></li>
+    </ul>
+    
+</nav>
+
+
+<div class="container">
+
+    <div class="card">
+
+        <!-- CREATE USER -->
+        <div class="create-user">
+            <h3>Create New User</h3>
+            <form method="post" action="{{ url_for('admin_users') }}">
+            <div class="form-grid">
+                <input type="text" name="name" placeholder="Name">
+                <input type="email" name="username" placeholder="Email" required>
+                <input type="password" name="password" placeholder="Password" required>
+                <select name="role">
+                    <option value="employee">Employee</option>
+                    <option value="technician">Technician</option>
+                    <option value="admin">Admin</option>
+                </select>
+                <select name="team">
+                    <option value="">Team (optional)</option>
+                    {% for t in teams %}
+                    <option value="{{ t.name }}">{{ t.name }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+            <button type="submit">Create User</button>
+            </form>
+        </div>
+
+        <!-- EXISTING USERS -->
+        <div class="users-list">
+            <h3>Existing Users</h3>
+            {% for u in users %}
+            <div class="user-card">
+                <span>{{ u.username }}</span>
+                <span class="role {{ u.role }}">{{ u.role|capitalize }}</span>
+            </div>
+            {% endfor %}
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Equipment</title>
+  <style>
+    body { margin:0; font-family: Arial; background: #f3f4f7; }
+    .box { margin: 30px; background: #fff; border: 1px solid #ddd; border-radius: 10px; padding: 20px; }
+    .top { display: flex; align-items: center; gap: 15px; position: relative; }
+    button, .btn { padding: 7px 16px; border-radius: 6px; border: 1px solid #b5c8ff; background: #e8efff; color: #8516ce; cursor: pointer; }
+    table { width: 100%; margin-top: 15px; border-collapse: collapse; }
+    th, td { padding: 12px; border-bottom: 1px solid #ddd; }
+    th { color: #555; text-align: left; }
+    .search-container { position: absolute; top: 20px; right: 20px; display: flex; align-items: center; gap: 10px; }
+    .search-bar { width: 200px; padding: 8px 12px; border-radius: 50px; border: 1px solid #ddd; font-size: 16px; outline: none; transition: all 0.3s ease-in-out; }
+    .search-bar:focus { width: 300px; box-shadow: 0 0 15px rgba(133,22,206,0.4); transform: scale(1.02); }
+    .search-bar::placeholder { color: #aaa; }
+  </style>
+</head>
+<body>
+
+<div class="box">
+  <div class="top">
+    <a class="btn" href="{{ url_for('maintenance_new') }}">New</a>
+    <a class="btn" href="{{ url_for('equipment_categories') }}" style="margin-left:8px">Categories</a>
+    <h3 style="margin-left:12px">Equipment</h3>
+    <div class="search-container">
+      <div class="search-bar-wrapper">
+        <input class="search-bar" type="text" placeholder="Search Equipment" onkeyup="searchTable()">
+      </div>
+    </div>
+  </div>
+
+  <table id="equipmentTable">
+    <thead>
+      <tr>
+        <th>Equipment Name</th>
+        <th>Location</th>
+        <th>Scrapped</th>
+        <th>Recent Requests</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for e in equipment %}
+      <tr>
+  <td><a href="{{ url_for('equipment_detail', equipment_id=e.id) }}">{{ e.name }}</a></td>
+        <td>{{ e.location or '—' }}</td>
+        <td>{{ 'Yes' if e.is_scrapped else 'No' }}</td>
+        <td>
+          {% set reqs = eq_reqs.get(e.id, []) %}
+          {% if reqs %}
+            <ul>
+            {% for r in reqs %}
+              <li>#{{ r.id }} — {{ r.summary }} ({{ r.status }})</li>
+            {% endfor %}
+            </ul>
+          {% else %}
+            —
+          {% endif %}
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+
+<script>
+function searchTable(){
+  const input = document.querySelector('.search-bar');
+  const filter = input.value.toUpperCase();
+  const table = document.getElementById('equipmentTable');
+  const tr = table.getElementsByTagName('tr');
+  for(let i=1;i<tr.length;i++){
+    const td = tr[i].getElementsByTagName('td');
+    let found = false;
+    for(let j=0;j<td.length;j++){
+      if(td[j]){
+        const txt = td[j].textContent || td[j].innerText;
+        if(txt.toUpperCase().indexOf(filter) > -1) { found = true; }
+      }
+    }
+    tr[i].style.display = found ? '' : 'none';
+  }
+}
+</script>
+
+</body>
+</html>

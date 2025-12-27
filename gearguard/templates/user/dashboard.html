@@ -1,0 +1,89 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8">
+    <title>User Dashboard</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/Maintanance.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/maintenance.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="top-left">GearGuard</div>
+      <nav class="tabs">
+        <a class="tab active" href="/user/requests">Maintenance</a>
+        <a class="tab" href="/user/dashboard">Dashboard</a>
+  <a class="tab" href="/user/calendar">Maintenance Calendar</a>
+  <a class="tab" href="{{ url_for('equipment_tools') }}">Equipment</a>
+  <a class="tab" href="/user/requests">Reports</a>
+        <a class="tab" href="#">Settings</a>
+        <a class="tab" href="#">Teams</a>
+      </nav>
+      <div class="top-right"><a href="/logout">Logout</a></div>
+    </header>
+
+    <main class="dashboard">
+      <section class="summary-cards">
+        <div class="card card-critical">
+          <h3>Critical Equipment</h3>
+          <div class="big">{{ critical_count }}</div>
+          <div class="small">Unassigned open requests</div>
+        </div>
+        <div class="card card-load">
+          <h3>Maintenance Load</h3>
+          <div class="big">{{ maintenance_load }}</div>
+          <div class="small">Assigned to you</div>
+        </div>
+        <div class="card card-open">
+          <h3>Open Requests</h3>
+          <div class="big">{{ open_count }}</div>
+          <div class="small">Pending requests</div>
+        </div>
+      </section>
+
+      <section class="search-row">
+        <input class="search" placeholder="Search requests, equipment or tags...">
+        <select>
+          <option value="all">All</option>
+          <option value="open">Open</option>
+          <option value="in_progress">In Progress</option>
+          <option value="done">Done</option>
+        </select>
+      </section>
+
+      <section class="timeline">
+        <div class="timeline-header">
+          <div class="timeline-left">Timeline</div>
+          <div class="timeline-right">Today <a class="btn" href="{{ url_for('maintenance_new') }}" style="margin-left:12px;padding:6px 10px;background:#0205b6;color:#fff;border-radius:4px;text-decoration:none;">+ Add New</a></div>
+        </div>
+
+        <div class="maintenance-table">
+          <div class="header">
+            <div class="cell subject">Subjects</div>
+            <div class="cell equipment">Equipment</div>
+            <div class="cell employee">Employee</div>
+            <div class="cell technician">Technician</div>
+            <div class="cell category">Category</div>
+            <div class="cell stage">Stage</div>
+            <div class="cell company">Company</div>
+          </div>
+
+          {% for r in requests %}
+          <div class="row">
+            <div class="cell subject">{{ r.summary }}</div>
+            <div class="cell equipment">{% if r.equipment_id %}<a href="{{ url_for('equipment_detail', equipment_id=r.equipment_id) }}">{{ r.equipment_name or ('#'+(r.equipment_id|string)) }}</a>{% else %}{{ r.equipment_name or '—' }}{% endif %}</div>
+            <div class="cell employee">{{ r.employee_name or ('#'+(r.created_by|string)) }}</div>
+            <div class="cell technician">{{ r.technician_name or '—' }}</div>
+            <div class="cell category">{{ r.category or '—' }}</div>
+            <div class="cell stage">{{ r.status }}</div>
+            <div class="cell company">{{ r.company or '—' }}</div>
+          </div>
+          {% else %}
+          <div class="empty">No items to show</div>
+          {% endfor %}
+
+        </div>
+      </section>
+    </main>
+  </body>
+</html>

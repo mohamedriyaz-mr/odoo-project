@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Equipment Details</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/equip.css') }}">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+</head>
+<body>
+<div class="form-card">
+  <div class="top-bar">
+    <h2>Equipment Details</h2>
+    <a class="btn" href="{{ url_for('equipment_tools') }}">Back</a>
+  </div>
+  <div class="form-body">
+    <form method="post" action="{{ url_for('equipment_detail', equipment_id=equipment.id) }}">
+      <div class="form-grid">
+        <div>
+          <div class="form-group">
+            <label>Name</label>
+            <input name="name" value="{{ equipment.name }}">
+          </div>
+          <div class="form-group">
+            <label>Location</label>
+            <input name="location" value="{{ equipment.location }}">
+          </div>
+          <div class="form-group">
+            <label>Scrapped</label>
+            <input type="checkbox" name="is_scrapped" {% if equipment.is_scrapped %}checked{% endif %}>
+          </div>
+        </div>
+        <div>
+          <div class="form-group">
+            <label>Recent maintenance requests</label>
+            <ul>
+              {% for r in requests %}
+              <li>#{{ r.id }} - {{ r.summary }} ({{ r.status }})</li>
+              {% else %}
+              <li>No recent requests</li>
+              {% endfor %}
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="description">
+        <label>Notes</label>
+        <textarea name="notes">{{ equipment.get('notes','') }}</textarea>
+      </div>
+      <div class="actions" style="margin-top:12px">
+        <button type="submit">Save</button>
+    </form>
+        <form method="post" action="{{ url_for('equipment_detail', equipment_id=equipment.id) }}" style="display:inline">
+          <input type="hidden" name="_action" value="delete">
+          <button type="submit" style="background:#dc2626;color:#fff;margin-left:8px">Delete</button>
+        </form>
+      </div>
+  </div>
+</div>
+</body>
+</html>
